@@ -98,7 +98,7 @@ def generate_seed():
     return bytearray(secrets.token_bytes(32))
 
 def _is_mainnet_chain(name):
-    return name.startswith("Q-main-net-")
+    return name == "Q-Mainnet-1" or name.startswith("Q-main-net-")
 
 def _is_public_chain(name):
     return (chain_id_from_name(name) == testnet_chain_id()
@@ -417,7 +417,7 @@ class Network:
 
     @classmethod
     def mainnet(cls):
-        return cls(name="mainnet", chain_id="Q-main-net-1", rpc_url=None,
+        return cls(name="mainnet", chain_id="Q-Mainnet-1", rpc_url="https://rpc.quantova.org",
                    explorer_url="https://qvmscan.io", is_mainnet=True,
                    genesis_hash=mainnet_genesis_hash(),
                    roster_commitment=mainnet_roster_commitment(),
