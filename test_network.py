@@ -32,8 +32,8 @@ def throws(label, fn):
 
 def main():
     testnet = Network.testnet()
-    ok("testnet chain id", testnet.chain_id == "Q-testNet-1.1")
-    ok("testnet rpc url", testnet.rpc_url == "https://q-testnet-1-1.quantova.org")
+    ok("testnet chain id", testnet.chain_id == "Q-dev-net-1")
+    ok("testnet rpc url", testnet.rpc_url == "https://practice-rpc.quantova.org")
     ok("testnet denomination", testnet.denomination == "Quon")
     ok("testnet decimals are six", testnet.decimals == 6)
     ok("testnet is not mainnet", testnet.is_mainnet is False)
@@ -41,7 +41,7 @@ def main():
     ok("mainnet rpc is not the testnet url", Network.mainnet().rpc_url != testnet.rpc_url)
 
     client = Client(testnet)
-    ok("testnet client carries its network", client.network.chain_id == "Q-testNet-1.1")
+    ok("testnet client carries its network", client.network.chain_id == "Q-dev-net-1")
 
     live_mainnet = Network(name="mainnet", chain_id="Q-main-net-1",
                            rpc_url="https://rpc.quantova.org", is_mainnet=True)
@@ -80,7 +80,7 @@ def main():
     ok("an acknowledged plain url client binds the reported mainnet chain",
        plain_acked._signing_chain_id({"chain_id": "Q-main-net-1"}) is not None)
     ok("a client configured for the testnet binds it",
-       Client(testnet)._signing_chain_id({"chain_id": "Q-testNet-1.1"}) == qcore.testnet_chain_id())
+       Client(testnet)._signing_chain_id({"chain_id": "Q-dev-net-1"}) == qcore.local_chain_id())
     next_mainnet = Client("https://rpc.quantova.org", network=Network(
         name="next", chain_id="Q-main-net-2", rpc_url="https://rpc.quantova.org", is_mainnet=False))
     throws("a configured Q-main-net- chain needs acknowledgement even with the flag off",

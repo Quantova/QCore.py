@@ -152,7 +152,7 @@ fn mainnet_genesis_hash() -> Option<String> {
 
 #[pyfunction]
 fn testnet_chain_name() -> &'static str {
-    qcore::TESTNET_CHAIN_NAME
+    qcore::LOCAL_CHAIN_NAME
 }
 
 #[pyfunction]
@@ -1053,13 +1053,13 @@ fn mainnet_epoch_length() -> Option<u64> {
 }
 
 #[pyfunction]
-fn testnet_genesis_secs() -> u64 {
-    qcore::TESTNET_GENESIS_SECS
+fn testnet_genesis_secs() -> Option<u64> {
+    qcore::Network::testnet().genesis_secs
 }
 
 #[pyfunction]
-fn testnet_blocks_per_sec() -> u64 {
-    qcore::TESTNET_BLOCKS_PER_SEC
+fn testnet_blocks_per_sec() -> Option<u64> {
+    qcore::Network::testnet().blocks_per_sec
 }
 
 #[pyfunction]
