@@ -98,6 +98,22 @@ fn seed_from_mnemonic<'py>(
 }
 
 #[pyfunction]
+fn phrase_to_q2(phrase: &str) -> String {
+    qcore::phrase_to_q2(phrase)
+}
+
+#[pyfunction]
+fn q2_to_phrase<'py>(py: Python<'py>, q2: &str) -> PyResult<Bound<'py, PyString>> {
+    let phrase = qcore::q2_to_phrase(q2).map_err(PyValueError::new_err)?;
+    Ok(PyString::new(py, phrase.as_str()))
+}
+
+#[pyfunction]
+fn is_q2(raw: &str) -> bool {
+    qcore::is_q2(raw)
+}
+
+#[pyfunction]
 fn genesis_secs(chain_name: &str) -> u64 {
     qcore::genesis_secs(chain_name)
 }
@@ -1187,6 +1203,9 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(lookalike_of, m)?)?;
     m.add_function(wrap_pyfunction!(mnemonic_from_seed, m)?)?;
     m.add_function(wrap_pyfunction!(mnemonic_from_seed_text, m)?)?;
+    m.add_function(wrap_pyfunction!(phrase_to_q2, m)?)?;
+    m.add_function(wrap_pyfunction!(q2_to_phrase, m)?)?;
+    m.add_function(wrap_pyfunction!(is_q2, m)?)?;
     m.add_function(wrap_pyfunction!(genesis_secs, m)?)?;
     m.add_function(wrap_pyfunction!(head_ceiling, m)?)?;
     m.add_function(wrap_pyfunction!(bounded_valid_until, m)?)?;
